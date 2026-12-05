@@ -2,83 +2,199 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1730">
-  <title>NOKOS PREMIUM</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #081225;
-      color: white;
-    }
-    header {
-      padding: 22px;
-      background: #102448;
-      border-bottom: 1px solid #263e66;
-    }
-    header h2 { margin: 0; color: #60a5fa; }
-    main { padding: 22px; max-width: 650px; margin: auto; }
-    .welcome { margin: 25px 0; }
-    .welcome h1 { font-size: 29px; }
-    .welcome p { color: #9caec9; }
-    .card {
-      background: #142644;
-      border: 1px solid #29436b;
-      border-radius: 15px;
-      padding: 19px;
-      margin-bottom: 16px;
-    }
-    .balance { font-size: 28px; color: #60a5fa; }
-    button {
-      background: #2563eb;
-      color: white;
-      border: 0;
-      padding: 13px 18px;
-      border-radius: 9px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .muted { color: #9caec9; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081225">
+<title>NOKOS PREMIUM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081225;color:#fff;font-family:Arial,sans-serif}
+header{background:#102448;padding:19px 20px;position:sticky;top:0;z-index:5;border-bottom:1px solid #29436b}
+.logo{font-size:22px;font-weight:bold;color:#60a5fa}
+nav{display:flex;gap:9px;overflow:auto;margin-top:17px}
+nav button{white-space:nowrap;background:#1b3154;color:#cbd5e1;padding:10px 14px}
+button{border:0;border-radius:9px;padding:12px 15px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:760px;margin:auto;padding:20px}
+h1{font-size:27px}
+.muted{color:#9aacc8;line-height:1.5}
+.card{background:#142644;border:1px solid #29436b;border-radius:15px;padding:18px;margin:15px 0}
+.balance{font-size:30px;color:#60a5fa;font-weight:bold}
+.section-title{font-size:19px;font-weight:bold;margin:25px 0 12px}
+select,input{width:100%;padding:13px;background:#0b1930;color:white;border:1px solid #365176;border-radius:9px;margin:7px 0 15px;font-size:15px}
+label{font-size:13px;color:#a9bddb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{background:#142644;border:1px solid #29436b;border-radius:12px;padding:15px;cursor:pointer}
+.option.active{border:2px solid #60a5fa;background:#19365e}
+.option p{margin:8px 0 0;color:#9aacc8;font-size:12px}
+.service{background:#142644;padding:16px;border:1px solid #29436b;border-radius:12px;margin:10px 0}
+.service h3{margin:0 0 8px}
+.status{color:#fbbf24;font-size:12px}
+.full{width:100%;margin-top:10px}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#7186a6;padding:30px;font-size:12px}
+.notice{background:#26334a;border-radius:10px;padding:12px;color:#fcd58b;font-size:13px;line-height:1.5}
+</style>
 </head>
 <body>
-  <header>
-    <h2>✦ NOKOS PREMIUM</h2>
-  </header>
 
-  <main>
-    <section class="welcome">
-      <p>VIRTUAL NUMBER PLATFORM</p>
-      <h1>Selamat Datang 👋</h1>
-      <p>Kelola nomor virtual kamu dengan mudah.</p>
-    </section>
+<header>
+  <div class="logo">✦ NOKOS PREMIUM</div>
+  <nav>
+    <button onclick="showPage('home')">Dashboard</button>
+    <button onclick="showPage('catalog')">Katalog</button>
+    <button onclick="showPage('history')">Riwayat</button>
+    <button onclick="showPage('account')">Akun</button>
+  </nav>
+</header>
 
-    <section class="card">
-      <p class="muted">Saldo akun demo</p>
-      <div class="balance">Rp 0</div>
-      <p class="muted">Saldo simulasi, belum dapat digunakan bertransaksi.</p>
-    </section>
+<main>
 
-    <section class="card">
-      <h3>🌍 Katalog Nomor</h3>
-      <p class="muted">Lihat pilihan negara dan layanan nomor virtual.</p>
-      <button onclick="alert('Katalog demo NOKOS PREMIUM')">
-        Lihat Katalog
-      </button>
-    </section>
+<section id="home" class="page active">
+  <p class="muted">VIRTUAL NUMBER PLATFORM</p>
+  <h1>Selamat Datang 👋</h1>
+  <p class="muted">Selamat datang di NOKOS PREMIUM.</p>
 
-    <section class="card">
-      <h3>📋 Riwayat Pesanan</h3>
-      <p class="muted">Belum ada pesanan.</p>
-    </section>
+  <div class="card">
+    <p class="muted">Saldo demo kamu</p>
+    <div class="balance">Rp 0</div>
+    <p class="muted">Saldo simulasi, belum bisa digunakan transaksi.</p>
+  </div>
 
-    <section class="card">
-      <h3>🛡️ Sistem NOKOS PREMIUM</h3>
-      <p class="muted">Website versi awal berhasil dimuat.</p>
-    </section>
-  </main>
+  <div class="grid">
+    <div class="card">
+      <h3>🌍 Negara</h3>
+      <p class="muted">Jelajahi katalog negara.</p>
+    </div>
+    <div class="card">
+      <h3>📋 Pesanan</h3>
+      <p class="muted">Lihat riwayat demo.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Mulai Jelajahi</h3>
+    <p class="muted">Lihat pilihan negara dan sumber nomor.</p>
+    <button class="full" onclick="showPage('catalog')">Buka Katalog</button>
+  </div>
+</section>
+
+<section id="catalog" class="page">
+  <h1>🌍 Katalog Nomor</h1>
+  <p class="muted">Pilih negara dan sumber inventaris nomor.</p>
+
+  <div class="notice">
+    MODE DEMO: Belum ada nomor aktif atau layanan OTP yang terhubung.
+  </div>
+
+  <div class="section-title">1. Pilih negara</div>
+  <select id="country">
+    <option value="">Semua negara</option>
+    <option value="Indonesia">🇮🇩 Indonesia</option>
+    <option value="Amerika Serikat">🇺🇸 Amerika Serikat</option>
+    <option value="Inggris">🇬🇧 Inggris</option>
+    <option value="Malaysia">🇲🇾 Malaysia</option>
+    <option value="Singapura">🇸🇬 Singapura</option>
+    <option value="Jepang">🇯🇵 Jepang</option>
+    <option value="India">🇮🇳 India</option>
+    <option value="Jerman">🇩🇪 Jerman</option>
+  </select>
+
+  <div class="section-title">2. Pilih sumber nomor</div>
+  <div class="grid">
+    <div class="option active" onclick="chooseSource(this,'API Provider')">
+      <div>🌐</div>
+      <b>API Provider</b>
+      <p>Penyedia nomor resmi</p>
+    </div>
+    <div class="option" onclick="chooseSource(this,'Nomor sendiri')">
+      <div>📱</div>
+      <b>Nomor sendiri</b>
+      <p>Dengan izin penggunaan</p>
+    </div>
+  </div>
+
+  <p class="muted" id="sourceText">Sumber dipilih: API Provider</p>
+
+  <div class="section-title">3. Pilih layanan</div>
+  <input id="search" placeholder="Cari layanan..." oninput="filterServices()">
+
+  <div id="services">
+    <div class="service" data-name="WhatsApp">
+      <h3>💬 WhatsApp</h3>
+      <p class="muted">Katalog layanan komunikasi</p>
+      <span class="status">Belum terhubung</span>
+    </div>
+    <div class="service" data-name="Telegram">
+      <h3>✈️ Telegram</h3>
+      <p class="muted">Katalog layanan komunikasi</p>
+      <span class="status">Belum terhubung</span>
+    </div>
+    <div class="service" data-name="Aplikasi lain">
+      <h3>📲 Aplikasi lainnya</h3>
+      <p class="muted">Inventaris layanan yang diizinkan</p>
+      <span class="status">Belum terhubung</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Informasi katalog</h3>
+    <p class="muted">Pilihan di atas hanya contoh tampilan. Ketersediaan, harga, dan nomor sebenarnya akan ditampilkan setelah integrasi provider dan verifikasi izin selesai.</p>
+  </div>
+</section>
+
+<section id="history" class="page">
+  <h1>📋 Riwayat Pesanan</h1>
+  <div class="card">
+    <h3>Belum ada transaksi</h3>
+    <p class="muted">Riwayat pesanan akan muncul setelah sistem transaksi resmi diaktifkan.</p>
+  </div>
+</section>
+
+<section id="account" class="page">
+  <h1>👤 Akun Saya</h1>
+  <div class="card">
+    <h3>NOKOS PREMIUM</h3>
+    <p class="muted">Status: Mode demo</p>
+    <p class="muted">Login dan profil pengguna akan tersedia setelah database dipasang.</p>
+  </div>
+  <div class="card">
+    <h3>🛡️ Keamanan</h3>
+    <p class="muted">Jangan memasukkan password, API key, atau data rahasia ke website publik.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  NOKOS PREMIUM © 2026<br>
+  Virtual Number Platform
+</footer>
+
+<script>
+let selectedSource = 'API Provider';
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function chooseSource(element,source){
+  selectedSource=source;
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('active'));
+  element.classList.add('active');
+  document.getElementById('sourceText').textContent='Sumber dipilih: '+source;
+}
+
+function filterServices(){
+  const q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.service').forEach(item=>{
+    item.style.display=item.dataset.name.toLowerCase().includes(q)?'block':'none';
+  });
+}
+</script>
+
 </body>
 </html>
